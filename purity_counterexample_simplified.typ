@@ -33,7 +33,7 @@
 // ---------- layout ------------------------------------------------------------------------------
 #let accent = rgb("#1d43c4")
 #set document(title: "A Three-Level Absolutely PPT State Purer than Every Two-Level One (simplified and extended version)")
-#set page(paper: "a4", margin: (x: 2.5cm, y: 1.8cm), numbering: "1")
+#set page(paper: "a4", margin: (x: 2.5cm, y: 1.6cm), numbering: "1")
 #set text(font: "New Computer Modern", size: 10pt)
 #set par(justify: true)
 #set heading(numbering: "1")
@@ -92,16 +92,16 @@
 
 #pad(x: 1.2cm)[
   #set text(size: 9.2pt)
-  For equal local dimensions $d >= 3$, Conjecture~6.7 of [1] states that the maximal purity of an absolutely PPT (APPT) state on $CC^d times.o CC^d$ is $P_"two" (d) = (d^2 + 8) \/ (d^2 + 2)^2$. This is the purity of the two-level spectrum $(3, 1, dots, 1) \/ (d^2 + 2)$, where $k$-level means exactly $k$ distinct eigenvalues. We show that the conjecture fails for every $d >= 42$, by explicit three-level APPT spectra. We also prove that every two-level APPT spectrum has purity at most $P_"two" (d)$. So for $d >= 42$ no APPT state of maximal purity has exactly two distinct eigenvalues. For $d >= 53$ we give a simpler example from a one-parameter family, and we show that this family contains no example for $3 <= d <= 52$. For $d = 3, 4, 5$ the conjecture is true [3], and the case $6 <= d <= 41$ remains open.
+  For equal local dimensions $d >= 3$, Conjecture~6.7 of [1] states that the maximal purity of an absolutely PPT (APPT) state on $CC^d times.o CC^d$ is $P_"two" (d) = (d^2 + 8) \/ (d^2 + 2)^2$. This value is attained by the two-level spectrum $(3, 1, dots, 1) \/ (d^2 + 2)$, where $k$-level means exactly $k$ distinct eigenvalues. We disprove the conjecture for every $d >= 42$ by constructing explicit three-level APPT spectra of larger purity. Since we also prove that every two-level APPT spectrum has purity at most $P_"two" (d)$, no APPT state of maximal purity has exactly two distinct eigenvalues when $d >= 42$. A one-parameter family yields a simpler counterexample for $d >= 53$, but contains none for $3 <= d <= 52$. For $d = 3, 4, 5$ the conjecture is true [3]; the case $6 <= d <= 41$ remains open.
 ]
 
 = The criterion as a statement about weighted graphs
 
-Let $N = d^2$, $D = d (d - 1) \/ 2$ and $T = d (d + 1) \/ 2$, so $N = D + T$. A state $rho$ on $CC^d times.o CC^d$ is APPT if $U rho U^dagger$ has positive partial transpose for every unitary $U$. This depends only on the spectrum $gamma$ of $rho$, so we also call $gamma$ APPT. The purity of $rho$ is $"Tr" rho^2 = norm(gamma)^2$, where $norm(dot)$ is the Euclidean norm. We compare it with the purity of $(3, 1, dots, 1) \/ (N + 2)$, which is
+Let $N = d^2$, $D = d (d - 1) \/ 2$ and $T = d (d + 1) \/ 2$, so that $N = D + T$. A state $rho$ on $CC^d times.o CC^d$ is APPT if $U rho U^dagger$ has positive partial transpose for every unitary $U$. Since this property depends only on the spectrum $gamma$ of $rho$, we also call $gamma$ APPT. The purity of $rho$ is $"Tr" rho^2 = norm(gamma)^2$, where $norm(dot)$ is the Euclidean norm. Our reference value is the purity of $(3, 1, dots, 1) \/ (N + 2)$, which is
 #numbered($ P_"two" (d) = #eq(two, $1 / N + #gap.body$, "(1)") . $) <two>
-Conjecture~6.7 of [1] says that the maximal purity is attained on a certain polytope of APPT spectra. For equal local dimensions $d >= 3$ the largest purity on this polytope is $P_"two" (d)$, by Corollary~6.4 of [1].
+According to Conjecture~6.7 of [1], the maximal purity is attained on a certain polytope of APPT spectra, and by Corollary~6.4 of [1] the largest purity on this polytope is $P_"two" (d)$ for equal local dimensions $d >= 3$.
 
-For a unit vector $v in RR^d$ with $v_i >= 0$ let $s(v)$ be the list of the $N$ numbers $v_i^2$ and $plus.minus v_i v_j$ with $i < j$. Their sum is $1$.
+For a unit vector $v in RR^d$ with $v_i >= 0$ let $s(v)$ be the list of the $N$ numbers $v_i^2$ and $plus.minus v_i v_j$ with $i < j$, whose sum is $1$.
 
 #result[Lemma~1 (Hildebrand [2])][
   Let $gamma_1 >= dots >= gamma_N$ be the eigenvalues of $rho$, and let $s_1 (v) <= dots <= s_N (v)$ be the entries of $s(v)$. Then $rho$ is APPT if and only if $sum_i gamma_i s_i (v) >= 0$ for every unit vector $v$ with $v_i >= 0$.
@@ -112,7 +112,7 @@ For a unit vector $v in RR^d$ with $v_i >= 0$ let $s(v)$ be the list of the $N$ 
 
 In Sections~2 and 3 the $T$ smallest eigenvalues are equal. For $y in RR^D$ with $y_j >= 0$ put $S = sum_j y_j$, $Q = sum_j y_j^2$ and
 $ gamma(y) = 1 / (N + S) (1 + y_1, dots, 1 + y_D, underbrace(1\, dots\, 1, T)) . $
-A _placement_ $A$ of $y$ writes the weights $y_1, dots, y_D$ on the $D$ edges of the complete graph on $d$ vertices, one on each edge. We also write $A$ for the symmetric matrix with $A_(i i) = 0$ and $A_(i j)$ the weight of the edge ${i, j}$, and $lambda_max (A)$ for its largest eigenvalue.
+A _placement_ $A$ of $y$ is an assignment of the weights $y_1, dots, y_D$ to the $D$ edges of the complete graph on $d$ vertices, one weight to each edge. We also write $A$ for the symmetric matrix with $A_(i i) = 0$ and $A_(i j)$ the weight of the edge ${i, j}$, and $lambda_max (A)$ for its largest eigenvalue.
 
 #result[Lemma~2][
   (a) $gamma(y)$ is APPT if and only if $lambda_max (A) <= 2$ for every placement $A$ of $y$. \
@@ -124,10 +124,10 @@ A _placement_ $A$ of $y$ writes the weights $y_1, dots, y_D$ on the $D$ edges of
   (a) The $D$ smallest entries of $s(v)$ are the numbers $-v_i v_j$. In Lemma~1 they are multiplied by the $D$ largest eigenvalues $(1 + y_j) \/ (N + S)$, and by the rearrangement inequality the sorted pairing gives the smallest sum. Hence
   $ (N + S) sum_i gamma_i s_i (v) = sum_i v_i^2 + sum_(i<j) v_i v_j - max_A sum_(i<j) (1 + A_(i j)) v_i v_j = 1 - max_A 1/2 v^top A v . $
   Since $A$ has no negative entries, the maximum of $v^top A v$ over unit vectors $v$ with $v_i >= 0$ is $lambda_max (A)$. \
-  (b) For $epsilon > 0$ the matrix $(1 + epsilon) A$ is a placement of $(1 + epsilon) y$ with largest eigenvalue above $2$. So $gamma((1 + epsilon) y)$ is not APPT, and it converges to $gamma(y)$ as $epsilon -> 0$. \
+  (b) For $epsilon > 0$ the matrix $(1 + epsilon) A$ is a placement of $(1 + epsilon) y$ with largest eigenvalue above $2$. Hence $gamma((1 + epsilon) y)$ is not APPT, and it converges to $gamma(y)$ as $epsilon -> 0$. \
   (c) The purity of $gamma(y)$ is $(N + 2 S + Q) \/ (N + S)^2$.
 ]
-For $y = (2, 0, dots, 0)$ every placement has $lambda_max (A) = 2$, and $sigma = tau = 0$. So $(3, 1, dots, 1) \/ (N + 2)$ is APPT and lies on the boundary.
+For $y = (2, 0, dots, 0)$ every placement has $lambda_max (A) = 2$, and $sigma = tau = 0$. Hence $(3, 1, dots, 1) \/ (N + 2)$ is APPT and lies on the boundary.
 
 = A one-parameter family
 
@@ -137,24 +137,24 @@ For $y = (2, 0, dots, 0)$ every placement has $lambda_max (A) = 2$, and $sigma =
   (a) $gamma_beta$ is APPT, and it lies on the boundary of the set of APPT spectra. \
   (b) If $d >= 53$ and $beta = 1\/d$, so that $alpha = 2(d - 2) \/ (d (d + 3))$, then the purity of $gamma_beta$ is larger than $P_"two" (d)$. \
   (c) If $3 <= d <= 52$, then the purity of every $gamma_beta$ is smaller than $P_"two" (d)$. \
-  (d) If $beta = t \/ d$ with fixed $t in (0, 2)$ and $d -> infinity$, then $norm(gamma_beta)^2 - P_"two" (d) tilde t^2 \/ (4 N^2)$ and $P_"two" (d) - 1\/N tilde 4 \/ N^2$. So the quotient of these two differences tends to $t^2 \/ 16$, which is $1 \/ 16$ for $beta = 1\/d$.
+  (d) If $beta = t \/ d$ with fixed $t in (0, 2)$ and $d -> infinity$, then $norm(gamma_beta)^2 - P_"two" (d) tilde t^2 \/ (4 N^2)$ and $P_"two" (d) - 1\/N tilde 4 \/ N^2$. Consequently, the quotient of these two differences tends to $t^2 \/ 16$, which is $1 \/ 16$ for $beta = 1\/d$.
 ]
 #same(at($alpha$, ..family, ($beta$, $1 / d$)), $(2 (d - 2)) / (d (d + 3))$, "Theorem 3(b), alpha at beta = 1/d")
 #proof[
   Put $r = 2 - (d - 1) beta >= 0$ and $c = 2 - (d - 3) beta = r + 2 beta > 0$, so that $alpha c = 2 (d - 2) beta^2$. \
   (a) We have $#eq($(2 - alpha - beta) c$, $r (2 + beta)$, "Theorem 3(a), order", ..family) >= 0$, so $2 - alpha >= beta > 0$. All placements of $y = (2 - alpha, beta, dots, beta)$ agree up to the numbering of the vertices. Take the one with $2 - alpha$ on the edge ${1, 2}$, and let $u = (c, c, 2 beta, dots, 2 beta)$. Then $A u = 2 u$, because
   $ #eq($(2 - alpha) c + (d - 2) beta (2 beta)$, $2 c$, "Theorem 3(a), first eigenvector equation", ..family) quad "and" quad #eq($2 beta c + (d - 3) beta (2 beta)$, $4 beta$, "Theorem 3(a), second eigenvector equation", ..family) . $
-  If an eigenvector of a symmetric matrix without negative entries has only positive entries, then it belongs to the largest eigenvalue (Perron--Frobenius). So $lambda_max (A) = 2$, and Lemma~2 gives the claim.
+  If an eigenvector of a symmetric matrix without negative entries has only positive entries, then it belongs to the largest eigenvalue (Perron--Frobenius). Hence $lambda_max (A) = 2$, and Lemma~2 gives the claim.
 
   (b), (c) Here $sigma = (D - 1) beta - alpha$ and $tau = (D - 1) beta^2 - 4 alpha + alpha^2$, and @gain becomes
   $ F &= #shown($(beta (d - 2) (d + 1) g) / (4 (d^2 + 2)^2 c^2)$, F, "Theorem 3, excess", ($g$, g), ($h$, quadratic), ..family), \
     g &= #g.body, \
     h &= #quadratic.body . $
-  So $norm(gamma_beta)^2 - P_"two" (d)$ has the sign of $g$. For $beta = 1\/d$,
+  Thus $norm(gamma_beta)^2 - P_"two" (d)$ has the sign of $g$. For $beta = 1\/d$,
   $ #eq($d^3 g$, $(d + 1)^2 (d^2 (d (d - 51) - 66) - 72 d - 40) + 12 d^2 (d + 3)$, "Theorem 3(b)", ($g$, g), ($h$, quadratic), ..family, ($beta$, $1 / d$)) . $
-  If $d >= 53$, then $d (d - 51) >= 106$, so $g > 0$. This proves (b). For (c), the quadratic form $h$ in $r$ and $beta$ is positive, because its discriminant is
+  If $d >= 53$, then $d (d - 51) >= 106$, so $g > 0$, which proves (b). For (c), the quadratic form $h$ in $r$ and $beta$ is positive, because its discriminant is
   $ #eq($(2 d^3 + 3 d^2)^2 - 4 (d^2 + 2) d^2 (d + 1) (d + 2)$, $-d^2 (7 d^2 + 24 d + 16)$, "Theorem 3(c), discriminant") < 0 . $
-  If $3 <= d <= 52$, then $d (d - 51) <= 52$. So no term of $g$ is positive and the second one is negative, hence $g < 0$.
+  If $3 <= d <= 52$, then $d (d - 51) <= 52$. Thus no term of $g$ is positive and the second one is negative, so $g < 0$.
 
   // the limit of e for beta = t/d and d = 1/x -> infinity
   #let limit(e, ..rules) = at(sym.together(at(e, ..rules, ..family, ($beta$, $t / d$), ($d$, $1 / x$))), ($x$, $0$))
@@ -162,14 +162,14 @@ For $y = (2, 0, dots, 0)$ every placement has $lambda_max (A) = 2$, and $sigma =
   #numbered($ F = #expansion.body + O(1 / d^2) , $) <expansion>
   #same(limit($d (f - s)$, ($f$, F), ($s$, expansion)), 0, "Theorem 3(d), expansion")
   #same(at(limit($d^2 (f - s - u)$, ($f$, F), ($s$, expansion), ($u$, next)), ($t$, 1)), 0, "Theorem 3(d), next term for t = 1")
-  and $S \/ N -> 0$. So the first statement follows from @gain, and the second one follows from @two.
+  and $S \/ N -> 0$. The first statement therefore follows from @gain, and the second from @two.
 ]
 
-*Why it works.* The weight $2$ on the edge ${1, 2}$ alone gives a matrix whose top eigenvector lives on two vertices. The weight $beta$ on all other edges gives a matrix whose top eigenvector is almost the all-ones vector, so it is spread over all $d$ vertices. For large $d$ these two vectors are almost orthogonal. So one can add the two matrices without creating an eigenvalue above $2$, if the weight on ${1, 2}$ is lowered by a small $alpha$. In @expansion, $t^2 \/ 4$ is the gain from the many eigenvalues $1 + beta$, and the next term is the loss. The gain is larger if $d > 8 (t + 6) \/ (t (2 - t))$. This bound is smallest, about $56$, for $t$ close to $1$, which explains the choice $beta = 1\/d$. (For $t = 1$ the term after that in @expansion is $#next.body$, and it lowers the bound to the $53$ of Theorem~3.) For fixed $d$ and very small $beta$ the loss always wins, because @gain gives #box($F = -12 (D - 1) beta \/ (N + 2)$) to first order in $beta$. So the effect cannot be seen close to $(3, 1, dots, 1)$.
+*Mechanism.* The weight $2$ on the edge ${1, 2}$ alone gives a matrix whose top eigenvector lives on two vertices. The weight $beta$ on all other edges gives a matrix whose top eigenvector is almost the all-ones vector, spread over all $d$ vertices. For large $d$ these two vectors are almost orthogonal, so the two matrices can be added without creating an eigenvalue above $2$, provided that the weight on ${1, 2}$ is lowered by a small $alpha$. In @expansion, the term $t^2 \/ 4$ is the gain from the many eigenvalues $1 + beta$, and the next term is the loss. To this order, the gain exceeds the loss if $d > 8 (t + 6) \/ (t (2 - t))$. This lower bound on $d$ attains its minimum, about $56$, for $t$ close to $1$, which motivates the choice $beta = 1\/d$. (For $t = 1$ the term after that in @expansion is $#next.body$, which lowers the bound to the $53$ of Theorem~3.) For fixed $d$ and sufficiently small $beta$ the loss always dominates, because @gain gives #box($F = -12 (D - 1) beta \/ (N + 2)$) to first order in $beta$. Consequently, no member of the family close to $(3, 1, dots, 1) \/ (N + 2)$ exceeds $P_"two" (d)$.
 
 = Every dimension $d >= 42$
 
-Let $n = d - 2$ and $L = n (n - 1) \/ 2$, the number of edges inside ${3, dots, d}$. In Theorem~3 all edges except ${1, 2}$ have the weight $beta$. Suppose that only $e$ of the $L$ edges inside ${3, dots, d}$ have it. For vectors with $v_1 = v_2$ and $v_3 = dots = v_d$, Lemma~2 then requires $alpha >= n beta^2 \/ (1 - beta e \/ n)$. For $e = L$ the right side is @family. It is convex in $e$, so the last edges cost the most. This suggests leaving some of them out.
+Let $n = d - 2$ and $L = n (n - 1) \/ 2$, the number of edges inside ${3, dots, d}$. In Theorem~3 all edges except ${1, 2}$ have the weight $beta$. Suppose instead that only $e$ of the $L$ edges inside ${3, dots, d}$ have it. For vectors with $v_1 = v_2$ and $v_3 = dots = v_d$, Lemma~2 then requires $alpha >= n beta^2 \/ (1 - beta e \/ n)$. The right side is convex in $e$ and equals @family for $e = L$. The required $alpha$ thus grows fastest at the last edges, which suggests assigning weight $0$ to some of them.
 #same(at($(n beta^2) / (1 - (beta e) / n)$, ($e$, $(n (n - 1)) / 2$), ($n$, $d - 2$)), at($alpha$, ..family), "Section 3, the bound for e = L")
 
 #result[Proposition~4][
@@ -188,11 +188,11 @@ Let $n = d - 2$ and $L = n (n - 1) \/ 2$, the number of edges inside ${3, dots, 
   $ #eq($1 - beta e mu - t^2 / W$, $p + q x^2$, "Step 1, mean", ($p$, p), ($q$, q), ($mu$, $(t^2 - 1) / (n (n - 1))$), ($t^2$, $n (1 - x^2)$)) $
   this gives $1 - beta C - t^2 \/ W >= p - beta (e (1 - e \/ L))^(1\/2) x + q x^2$. This is non-negative for all $x$, because $p, q > 0$ and $4 p q >= beta^2 e (1 - e \/ L)$.
 
-  _Step 2: the worst placement._ By Lemma~2 we need $norm(v)^2 >= 1/2 v^top A v$ for every placement $A$ and every $v$ without negative entries. We number the vertices such that $v_1 >= dots >= v_d$. For a given $v$ the right side is largest if $2 - alpha$ is on ${1, 2}$, because $2 - alpha > beta$, and $beta$ is on a set $K$ of $2 n + e$ other edges with the largest products $v_i v_j$. If $i < j$, $i' < j'$, $i' <= i$ and $j' <= j$, then $v_(i') v_(j') >= v_i v_j$. So we can choose $K$ such that ${i, j} in K$ implies ${i', j'} in K$ for all such ${i', j'} != {1, 2}$. Then the vertices $i >= 3$ with ${2, i} in.not K$ are the last $m$ vertices, for some $m >= 0$. If ${i', i} in K$ with $3 <= i' < i$, then ${2, i} in K$, so $i <= d - m$. Hence $K$ consists of the $2 (n - m)$ edges between ${1, 2}$ and ${3, dots, d - m}$, of at most $m$ edges ${1, i}$ with $i > d - m$, and of $E$ edges inside ${3, dots, d - m}$. Since $K$ has $2 n + e$ edges, $e <= E <= e + 2 m$.
+  _Step 2: the worst placement._ By Lemma~2 we need $norm(v)^2 >= 1/2 v^top A v$ for every placement $A$ and every $v$ without negative entries. We number the vertices such that $v_1 >= dots >= v_d$. For a given $v$ the right side is largest if $2 - alpha$ is on ${1, 2}$, because $2 - alpha > beta$, and $beta$ is on a set $K$ of $2 n + e$ other edges with the largest products $v_i v_j$. If $i < j$, $i' < j'$, $i' <= i$ and $j' <= j$, then $v_(i') v_(j') >= v_i v_j$. Hence we can choose $K$ such that ${i, j} in K$ implies ${i', j'} in K$ for all such ${i', j'} != {1, 2}$. Then the vertices $i >= 3$ with ${2, i} in.not K$ are the last $m$ vertices, for some $m >= 0$. If ${i', i} in K$ with $3 <= i' < i$, then ${2, i} in K$, so $i <= d - m$. Hence $K$ consists of the $2 (n - m)$ edges between ${1, 2}$ and ${3, dots, d - m}$, of at most $m$ edges ${1, i}$ with $i > d - m$, and of $E$ edges inside ${3, dots, d - m}$. Since $K$ has $2 n + e$ edges, $e <= E <= e + 2 m$.
 
   _Step 3: the vertices $1$ and $2$._ Write $a = v_1$, $b = v_2$, $w = (v_3, dots, v_(d - m))$ and $s = sum_i w_i$, and let $R$ be the sum of the $E$ products $v_i v_j$ inside ${3, dots, d - m}$. For $i > d - m$ we use $v_i^2 - beta a v_i >= -beta^2 a^2 \/ 4$ if ${1, i} in K$, and $v_i^2 >= 0$ otherwise. With $delta = m beta^2 \/ 4$ and $a^2 <= a^2 + b^2$ we get
   $ norm(v)^2 - 1/2 v^top A v >= (1 - delta) (a^2 + b^2) - (2 - alpha) a b - beta (a + b) s + norm(w)^2 - beta R . $
-  Since $m <= n < W$, we have $4 delta < alpha < 1\/2$. So
+  Since $m <= n < W$, we have $4 delta < alpha < 1\/2$. Therefore
   $ #eq($(1 - delta) (a^2 + b^2) - (2 - alpha) a b$, $(alpha - 2 delta) / 4 (a + b)^2 + (1 - alpha / 4 - delta / 2) (a - b)^2$, "Step 3, the pair (a, b)") >= (alpha - 2 delta) / 4 (a + b)^2 , $
   and minimizing over $a + b$ gives
   $ norm(v)^2 - 1/2 v^top A v >= norm(w)^2 - beta R - (beta^2 s^2) / (alpha - 2 delta) = norm(w)^2 - beta R - #shown($(2 s^2) / (2 W - m)$, $(beta^2 s^2) / (alpha - 2 delta)$, "Step 3, minimum over a + b", ($delta$, $(m beta^2) / 4$), ($alpha$, $W beta^2$)) . $
@@ -204,55 +204,55 @@ Let $n = d - 2$ and $L = n (n - 1) \/ 2$, the number of edges inside ${3, dots, 
   With Step~3 this gives $norm(v)^2 >= 1/2 v^top A v$.
 ]
 
-The values in the next theorem were found numerically.
+The parameters in the following theorem were found by a numerical search.
 
 #result[Theorem~5][
   Let $d >= 42$. The spectrum with one eigenvalue $3 - alpha$, $k$ eigenvalues $1 + beta$ and all others $1$, divided by their sum, where
   #let in-d(formula, symbol) = shown(formula, symbol, "Theorem 5, the rule in terms of d", ..rule, ($n$, $d - 2$))
   $ alpha = #in-d($2 / (d + 2)$, $alpha$), quad beta = #in-d($1 / (d - 6)$, $beta$), quad k = #in-d($2 (d - 2) + ((d - 13) (d - 14)) / 2$, $kappa$), $
-  is APPT, and its purity is larger than $P_"two" (d)$. So for equal local dimensions $d >= 42$ Conjecture~6.7 of [1] fails.
+  is APPT, and its purity is larger than $P_"two" (d)$. In particular, Conjecture~6.7 of [1] fails for equal local dimensions $d >= 42$.
 ]
 #let numerators = (
   $3 n^5 - 145 n^4 + 1506 n^3 - 21032 n^2 + 100320 n - 139392$,
   $n^8 - 36 n^7 - 197 n^6 + 1508 n^5 + 10268 n^4 + 19976 n^3 - 19360 n^2 - 722560 n - 2210304$,
 )
 #proof[
-  In terms of $n = d - 2 >= 40$ we have $alpha = 2 \/ (n + 4)$, $beta = 1 \/ (n - 4)$ and $k = 2 n + e$ with the integer $e = (n - 11)(n - 12) \/ 2 <= L$. One finds
+  In terms of $n = d - 2 >= 40$ we have $alpha = 2 \/ (n + 4)$, $beta = 1 \/ (n - 4)$ and $k = 2 n + e$ with the integer $e = (n - 11)(n - 12) \/ 2 <= L$. A direct computation gives
   #let over(i, denominator) = $(#numerators.at(i).body) / (#denominator.body)$
   $ #margin.body = #shown(over(0, $n (n - 1) (n - 4)^4$), margin, "Theorem 5, 4pq", ..rule) , $
   $ F = #shown(over(1, $4 (n - 4)^2 (n + 4)^2 (N + 2)^2$), F, "Theorem 5, F", ..rule) . $
   #for (i, poly) in numerators.enumerate() { positive-from(poly, $n$, 40, "Theorem 5, numerator " + str(i + 1) + " is positive for n >= 40") }
-  Written as polynomials in $n - 40$, both numerators have only positive coefficients. So both expressions are positive. Since $q > 0$, the first one also gives $p > 0$. Finally,
+  Written as polynomials in $n - 40$, both numerators have only positive coefficients, so both expressions are positive. Since $q > 0$, the first one also gives $p > 0$. Finally,
   $ #eq($2 beta W^2$, $(8 (n - 4)^3) / (n + 4)^2$, "Theorem 5, W", ..rule) < 8 (n - 4) < e , quad "because" quad #eq($e - 8 (n - 4)$, $(n^2 - 39 n + 196) / 2$, "Theorem 5, e", ..rule) > 0 . $
-  So Proposition~4 applies, and $F > 0$ in @gain.
+  Hence Proposition~4 applies, and $F > 0$ in @gain.
 ]
 
 = Two-level spectra
 
 #result[Proposition~6][
-  Let $d >= 3$. Every two-level APPT spectrum has purity at most $P_"two" (d)$, with equality only for $(3, 1, dots, 1) \/ (N + 2)$. So for $d >= 42$, by Theorem~5, no APPT state of maximal purity has exactly two distinct eigenvalues.
+  Let $d >= 3$. Every two-level APPT spectrum has purity at most $P_"two" (d)$, with equality only for $(3, 1, dots, 1) \/ (N + 2)$. Consequently, for $d >= 42$, by Theorem~5, no APPT state of maximal purity has exactly two distinct eigenvalues.
 ]
 #proof[
   Let $lambda_1 > lambda_2$ be the two eigenvalues, let $k$ and $m = N - k$ be their multiplicities, and put $z = lambda_2 \/ (lambda_1 - lambda_2) >= 0$. From $k lambda_1 + m lambda_2 = 1$ we get $(lambda_1 - lambda_2)(k + N z) = 1$, so the purity is
   $ k lambda_1^2 + m lambda_2^2 = #shown($1 / N + (k m) / (N (k + N z)^2)$, $k ((1 + z) / (k + N z))^2 + m (z / (k + N z))^2$, "Proposition 6, purity", ($m$, $N - k$)) . $
-  By @two we have to show that $k m \/ (k + N z)^2 <= 4 (N - 1) \/ (N + 2)^2$.
+  By @two it suffices to show that $k m \/ (k + N z)^2 <= 4 (N - 1) \/ (N + 2)^2$.
 
-  The entries of $s(v)$ have sum $1$. So Lemma~1 says that for every $v$ the $k$ smallest entries of $s(v)$ have a sum of at least $-z$, and the $m$ largest have a sum of at most $1 + z$. If $v$ has $r$ entries $1 \/ sqrt(r)$ and zeros otherwise, then $s(v)$ has $r (r + 1) \/ 2$ entries $1 \/ r$, $r (r - 1) \/ 2$ entries $-1 \/ r$, and zeros otherwise.
+  Since the entries of $s(v)$ have sum $1$, Lemma~1 says that for every $v$ the $k$ smallest entries of $s(v)$ have a sum of at least $-z$, and the $m$ largest have a sum of at most $1 + z$. If $v$ has $r$ entries $1 \/ sqrt(r)$ and zeros otherwise, then $s(v)$ has $r (r + 1) \/ 2$ entries $1 \/ r$, $r (r - 1) \/ 2$ entries $-1 \/ r$, and zeros otherwise.
 
-  _Case $k <= D$._ Take $r = ceil(sqrt(k)) + 1$. This is at most $d$, since $k <= D <= (d - 1)^2$. The $k$ smallest entries are not positive, and their sum is $-min(k \/ r, (r - 1) \/ 2) <= -sqrt(k) \/ 2$, because $sqrt(k) + 1 <= r <= 2 sqrt(k)$ for $k != 2$. (For $k >= 4$ we have $r < sqrt(k) + 2 <= 2 sqrt(k)$, and $k = 1, 3$ give $r = 2, 3$.) For $k = 2$ the vector $(sqrt(2), 1, 1, 0, dots, 0) \/ 2$ gives the same bound. So $z >= sqrt(k) \/ 2$ and
+  _Case $k <= D$._ Take $r = ceil(sqrt(k)) + 1$, which is at most $d$ since $k <= D <= (d - 1)^2$. The $k$ smallest entries are not positive, and their sum is $-min(k \/ r, (r - 1) \/ 2) <= -sqrt(k) \/ 2$, because $sqrt(k) + 1 <= r <= 2 sqrt(k)$ for $k != 2$. (For $k >= 4$ we have $r < sqrt(k) + 2 <= 2 sqrt(k)$, and $k = 1, 3$ give $r = 2, 3$.) For $k = 2$ the vector $(sqrt(2), 1, 1, 0, dots, 0) \/ 2$ gives the same bound. Hence $z >= sqrt(k) \/ 2$ and
   $ (k m) / (k + N z)^2 <= (4 (N - k)) / (N + 2 sqrt(k))^2 <= (4 (N - 1)) / (N + 2)^2 , $
   with equality only for $k = 1$ and $z = 1\/2$, that is, for $(3, 1, dots, 1) \/ (N + 2)$.
 
-  _Case $k > D$._ Let $u = sqrt(m)$ and take $r = ceil(u) <= d$. Since $m < T$, the $m$ largest entries are not negative, and their sum is $min(m \/ r, (r + 1) \/ 2) >= (u + 1) \/ 2$, because $u <= r <= 2 m \/ (u + 1)$ for $m != 2$. (For $m >= 6$ we have $u > 1 + sqrt(2)$, so $(u + 1)^2 < 2 m$ and $r < u + 1 < 2 m \/ (u + 1)$. For $m = 1$ we have $r = 1 = 2 m \/ (u + 1)$, and for $m = 3, 4, 5$ we have $r = 2, 2, 3$ and $2 m \/ (u + 1) approx 2.20, 2.67, 3.09$.) For $m = 2$ the vector $(cos pi / 8, sin pi / 8, 0, dots, 0)$ gives the same bound. So $z >= (u - 1) \/ 2$ and
+  _Case $k > D$._ Let $u = sqrt(m)$ and take $r = ceil(u) <= d$. Since $m < T$, the $m$ largest entries are not negative, and their sum is $min(m \/ r, (r + 1) \/ 2) >= (u + 1) \/ 2$, because $u <= r <= 2 m \/ (u + 1)$ for $m != 2$. (For $m >= 6$ we have $u > 1 + sqrt(2)$, so $(u + 1)^2 < 2 m$ and $r < u + 1 < 2 m \/ (u + 1)$. For $m = 1$ we have $r = 1 = 2 m \/ (u + 1)$, and for $m = 3, 4, 5$ we have $r = 2, 2, 3$ and $2 m \/ (u + 1) approx 2.20, 2.67, 3.09$.) For $m = 2$ the vector $(cos pi / 8, sin pi / 8, 0, dots, 0)$ gives the same bound. Hence $z >= (u - 1) \/ 2$ and
   $ (4 (k + N z)^2) / (k m) >= #eq($(k (u + 1) + m (u - 1))^2 / (k m)$, $N - 4 + m + (2 N) / u + (k - m (u - 1))^2 / (k m)$, "Proposition 6, expansion", ($N$, $k + m$), ($m$, $u^2$)) >= N - 4 + 3 N^(2\/3) . $
-  The last step is the AM--GM inequality for $m$, $N \/ u$ and $N \/ u$. Since $N >= 9$, the right side is larger than $N + 8$, and so it is larger than $(N + 2)^2 \/ (N - 1) = N + 5 + 9 \/ (N - 1)$. This is the claim, with strict inequality.
+  The last step is the AM--GM inequality for $m$, $N \/ u$ and $N \/ u$. Since $N >= 9$, the right side is larger than $N + 8$ and hence larger than $(N + 2)^2 \/ (N - 1) = N + 5 + 9 \/ (N - 1)$, which proves the claim with strict inequality.
 ]
 
 #same($(N + 2)^2 / (N - 1)$, $N + 5 + 9 / (N - 1)$, "Proposition 6, comparison")
 
 = Values and open cases
 
-@values shows how much purer the states of Theorems~3 and 5 are.
+@values compares the states of Theorems~3 and 5 with $P_"two" (d)$.
 // excess and relative excess, from the eigenvalues 3 - alpha (once), 1 + beta (kappa times) and 1 (otherwise)
 #let numbers(dv, ..rules) = {
   let value(e, ..first) = sym.together(at(e, ..first, ..rules, ($d$, dv)))
@@ -279,7 +279,7 @@ The values in the next theorem were found numerically.
   caption: [The excess $norm(gamma)^2 - P_"two" (d)$, and this excess divided by $P_"two" (d) - 1\/N$, where $1\/N$ is the purity of the maximally mixed state. A dash means that the purity is below $P_"two" (d)$. The values are rounded from exact rational numbers.],
 ) <values>
 
-For $d = 3, 4, 5$ and equal local dimensions the conjecture is true. This is Theorem~30 in version 2 of [3], with exact certificates that we have verified again. The case $6 <= d <= 41$ is open. For spectra with one eigenvalue $3 - alpha$, fewer than $D$ eigenvalues $1 + beta$ and all others $1$, the bound $42$ seems to be the limit: a numerical scan for $4 <= d <= 41$ found none that is APPT and purer than $P_"two" (d)$. By Theorem~5 and Proposition~6, the three equivalent statements in Remark~4.5 of [3, version 3] all fail for $d >= 42$: that the maximal purity is $P_"two" (d)$, that a two-level spectrum attains it, and that every APPT spectrum with $c >= 3$ distinct eigenvalues can be replaced by one with fewer distinct eigenvalues and no smaller purity.
+For $d = 3, 4, 5$ and equal local dimensions the conjecture is true by Theorem~30 in version 2 of [3], whose exact certificates we have verified again. The case $6 <= d <= 41$ is open. For spectra with one eigenvalue $3 - alpha$, fewer than $D$ eigenvalues $1 + beta$ and all others $1$, the threshold $42$ appears to be optimal: a numerical scan for $4 <= d <= 41$ found no APPT spectrum of this form with purity larger than $P_"two" (d)$. This is numerical evidence and not a proof. By Theorem~5 and Proposition~6, the three equivalent statements in Remark~4.5 of [3, version 3] all fail for $d >= 42$: that the maximal purity is $P_"two" (d)$, that a two-level spectrum attains it, and that every APPT spectrum with $c >= 3$ distinct eigenvalues can be replaced by one with fewer distinct eigenvalues and no smaller purity.
 
 #context [*Computer checks.* The main identities of this note, the signs of the two numerators in the proof of Theorem~5 and the exact excess values behind @values were checked by computer algebra (Symbolica, #counter("checks").final().first() checks) while this document was compiled. The sums over $i$ and $j$, the inequalities and the reasoning between the formulas are not covered by these checks.]
 
